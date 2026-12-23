@@ -13,8 +13,12 @@ type PolicyResponse = {
   sources: PolicySource[]
 }
 
-export default function PolicyChat() {
-  const [question, setQuestion] = useState('')
+type PolicyChatProps = {
+  question: string
+  onQuestion: (question: string) => void
+}
+
+export default function PolicyChat({ question, onQuestion }: PolicyChatProps) {
   const [response, setResponse] = useState<PolicyResponse | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -74,7 +78,7 @@ export default function PolicyChat() {
             id="policy-question"
             type="text"
             value={question}
-            onChange={(event) => setQuestion(event.target.value)}
+            onChange={(event) => onQuestion(event.target.value)}
             maxLength={1000}
             placeholder="When must employee access be disabled?"
             className="min-w-0 flex-1 rounded-xl border border-white/15 bg-black/40 px-4 py-3 text-gray-200 outline-none focus:border-teal-400"

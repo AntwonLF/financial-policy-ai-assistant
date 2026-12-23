@@ -1,9 +1,12 @@
 import './App.css'
+import { useState } from 'react'
 import PolicyChat from './components/PolicyChat'
 import Sidebar from './components/Sidebar'
+import KnowledgePanel from './components/KnowledgePanel'
 
 
 function App() {
+  const [question, setQuestion] = useState('')
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#07090b] text-[#d6d9dc]">
       <div className="metallic-background pointer-events-none absolute inset-0" />
@@ -47,8 +50,16 @@ function App() {
     
         <div className="flex flex-1 flex-col gap-6 lg:flex-row">
           <Sidebar />
-          <PolicyChat />
-        </div>
+
+          <div className='min-w-0 flex-1'>
+          <PolicyChat 
+            question={question}
+            onQuestion={setQuestion}
+          />
+          </div>
+
+          <KnowledgePanel onQuestionSelect={setQuestion} />
+          </div>  
       </div>
     </main>
   )
